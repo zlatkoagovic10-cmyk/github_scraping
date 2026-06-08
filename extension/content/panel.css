@@ -1,0 +1,2645 @@
+#ghce-panel {
+  --ghce-bg: #0d1117;
+  --ghce-surface: #161b22;
+  --ghce-border: #30363d;
+  --ghce-text: #e6edf3;
+  --ghce-muted: #8b949e;
+  --ghce-accent: #238636;
+  --ghce-accent-hover: #2ea043;
+  --ghce-link: #58a6ff;
+  --ghce-warn: #d29922;
+  --ghce-danger: #f85149;
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  width: 380px;
+  max-height: calc(100vh - 80px);
+  z-index: 99999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+  font-size: 13px;
+  color: var(--ghce-text);
+  background: var(--ghce-bg);
+  border: 1px solid var(--ghce-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#ghce-panel.ghce-collapsed .ghce-body {
+  display: none;
+}
+
+#ghce-panel * {
+  box-sizing: border-box;
+}
+
+.ghce-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--ghce-surface);
+  border-bottom: 1px solid var(--ghce-border);
+  cursor: grab;
+}
+
+.ghce-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ghce-header button {
+  background: transparent;
+  border: none;
+  color: var(--ghce-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ghce-header button:hover {
+  background: var(--ghce-border);
+  color: var(--ghce-text);
+}
+
+.ghce-header-add-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 14px;
+  color: #79c0ff !important;
+  border: 1px solid rgba(88, 166, 255, 0.35);
+  padding: 4px 8px !important;
+}
+
+.ghce-header-add-email:hover {
+  background: rgba(88, 166, 255, 0.12) !important;
+  border-color: #58a6ff !important;
+  color: #a5d6ff !important;
+}
+
+.ghce-header-add-plus {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ghce-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.ghce-toolbar {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid var(--ghce-border);
+}
+
+.ghce-toolbar input,
+.ghce-toolbar select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ghce-border);
+  background: var(--ghce-bg);
+  color: var(--ghce-text);
+  font-size: 13px;
+}
+
+.ghce-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ghce-muted);
+  margin-bottom: 4px;
+}
+
+.ghce-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ghce-muted);
+  flex-shrink: 0;
+}
+
+.ghce-dot-connected {
+  background: var(--ghce-accent);
+  box-shadow: 0 0 6px var(--ghce-accent);
+}
+
+.ghce-dot-connecting {
+  background: var(--ghce-warn);
+  animation: ghce-pulse 1s infinite;
+}
+
+.ghce-dot-offline {
+  background: var(--ghce-danger);
+}
+
+@keyframes ghce-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.ghce-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ghce-tab {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ghce-border);
+  background: var(--ghce-surface);
+  color: var(--ghce-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghce-tab.active {
+  background: var(--ghce-accent);
+  border-color: var(--ghce-accent);
+  color: #fff;
+}
+
+.ghce-tab span {
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.ghce-country-combo {
+  position: relative;
+  width: 100%;
+}
+
+.ghce-country-combo-field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.ghce-country-combo-field input {
+  width: 100%;
+  padding-right: 34px;
+  font-weight: 600;
+  cursor: text;
+}
+
+.ghce-country-combo-chevron {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: calc(100% - 4px);
+  margin: 2px 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ghce-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ghce-country-combo-chevron:hover {
+  color: var(--ghce-text);
+  background: var(--ghce-surface);
+}
+
+.ghce-country-combo-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--ghce-border);
+  border-radius: 6px;
+  background: var(--ghce-bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.ghce-country-combo.is-open .ghce-country-combo-field input {
+  outline: 2px solid var(--ghce-link);
+  border-color: transparent;
+}
+
+.ghce-country-combo-option {
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ghce-text);
+}
+
+.ghce-country-combo-option:hover,
+.ghce-country-combo-option.is-active {
+  background: var(--ghce-surface);
+}
+
+.ghce-country-combo-option.is-selected {
+  font-weight: 600;
+}
+
+.ghce-country-combo-empty {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--ghce-muted);
+}
+
+.ghce-toolbar select[data-input="country"] {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghce-detail-body .ghce-error {
+  color: var(--ghce-warn);
+  font-size: 12px;
+}
+
+.ghce-toolbar input:focus,
+.ghce-toolbar select:focus {
+  outline: 2px solid var(--ghce-link);
+  border-color: transparent;
+}
+
+.ghce-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ghce-row > * {
+  flex: 1;
+}
+
+.ghce-stats {
+  font-size: 11px;
+  color: var(--ghce-muted);
+}
+
+.ghce-list {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 200px;
+  max-height: 420px;
+}
+
+.ghce-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ghce-border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.ghce-user:hover {
+  background: var(--ghce-surface);
+}
+
+.ghce-user img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ghce-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ghce-user-info strong {
+  display: block;
+  color: var(--ghce-link);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ghce-user-info span {
+  display: block;
+  font-size: 11px;
+  color: var(--ghce-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ghce-user-info .ghce-user-ip {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #79c0ff;
+  letter-spacing: 0.02em;
+}
+
+.ghce-muted-ip {
+  color: var(--ghce-muted);
+  font-style: italic;
+}
+
+.ghce-field .ghce-user-ip {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  color: #79c0ff;
+  font-size: 14px;
+}
+
+.ghce-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: var(--ghce-accent);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.ghce-badge.ghce-none {
+  background: var(--ghce-border);
+  color: var(--ghce-muted);
+}
+
+.ghce-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ghce-actions button {
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid var(--ghce-border);
+  background: var(--ghce-surface);
+  color: var(--ghce-text);
+  cursor: pointer;
+}
+
+.ghce-actions button:hover {
+  border-color: var(--ghce-muted);
+}
+
+.ghce-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ghce-btn-add {
+  min-width: 72px;
+  font-size: 10px;
+  background: #238636 !important;
+  border-color: #2ea043 !important;
+  color: #fff !important;
+}
+
+.ghce-btn-add:hover:not(:disabled) {
+  background: #2ea043 !important;
+}
+
+.ghce-btn-add.ghce-added,
+.ghce-btn-add.ghce-added:disabled {
+  background: #30363d !important;
+  border-color: #484f58 !important;
+  color: #8b949e !important;
+  opacity: 1;
+  cursor: default;
+}
+
+.ghce-btn-add.ghce-btn-add-taken,
+.ghce-btn-add-taken:disabled,
+.ghce-btn-primary.ghce-btn-add-taken:disabled {
+  background: #3d1f1f !important;
+  border-color: #6e3030 !important;
+  color: #f0a8a8 !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.ghce-btn-send {
+  min-width: 76px;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #1f6feb !important;
+  border-color: #388bfd !important;
+  color: #fff !important;
+}
+
+.ghce-btn-send:hover:not(:disabled) {
+  background: #388bfd !important;
+}
+
+.ghce-btn-send.ghce-btn-send-done {
+  background: #30363d !important;
+  border-color: #484f58 !important;
+  color: #e6edf3 !important;
+}
+
+.ghce-btn-send.ghce-btn-send-disabled,
+.ghce-btn-send:disabled {
+  background: #21262d !important;
+  border-color: var(--ghce-border) !important;
+  color: var(--ghce-muted) !important;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ghce-user-sent {
+  background: rgba(35, 134, 54, 0.08);
+  border-left: 3px solid var(--ghce-accent);
+  padding-left: 5px;
+}
+
+.ghce-delivery {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.ghce-delivery-sent {
+  color: #8b949e;
+}
+
+.ghce-delivery-read {
+  color: #58a6ff;
+}
+
+.ghce-check {
+  display: block;
+}
+
+.ghce-check-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.ghce-check-pair .ghce-check:last-child {
+  margin-left: -5px;
+}
+
+.ghce-btn-send .ghce-delivery {
+  margin-left: 4px;
+}
+
+.ghce-compose-send .ghce-delivery {
+  margin-left: 6px;
+}
+
+.ghce-compose-send .ghce-delivery-sent {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ghce-compose-send .ghce-delivery-read {
+  color: #fff;
+}
+
+.ghce-btn-send.ghce-btn-send-count {
+  min-width: 32px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ghce-sent-badge-detail {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.ghce-btn-send-detail {
+  background: #1f6feb !important;
+}
+
+.ghce-btn-send-detail:hover:not(:disabled) {
+  background: #388bfd !important;
+}
+
+/* ——— Modals & dialogs ——— */
+.ghce-modal-overlay {
+  --ghce-text: #e6edf3;
+  --ghce-muted: #8b949e;
+  --ghce-border: #30363d;
+  --ghce-link: #58a6ff;
+  --ghce-bg: #0d1117;
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(1, 4, 9, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ghce-modal-overlay.ghce-modal-visible {
+  opacity: 1;
+}
+
+.ghce-modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: #161b22;
+  border: 1px solid #484f58;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  text-align: left;
+  outline: none;
+  transform: translateY(12px) scale(0.97);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ghce-modal-visible .ghce-modal {
+  transform: translateY(0) scale(1);
+}
+
+.ghce-modal-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.ghce-modal-success .ghce-modal-accent {
+  background: linear-gradient(90deg, #238636, #3fb950);
+}
+
+.ghce-modal-error .ghce-modal-accent {
+  background: linear-gradient(90deg, #b62324, #f85149);
+}
+
+.ghce-modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 20px 0;
+}
+
+.ghce-modal-header-alert {
+  padding-bottom: 4px;
+}
+
+.ghce-modal-header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ghce-modal-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ghce-text);
+  line-height: 1.25;
+}
+
+.ghce-modal-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ghce-muted);
+  line-height: 1.4;
+}
+
+.ghce-modal-subtitle strong {
+  color: var(--ghce-text);
+  font-weight: 600;
+}
+
+.ghce-modal-body {
+  padding: 16px 20px 4px;
+}
+
+.ghce-modal-msg {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ghce-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ghce-modal-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ghce-muted);
+}
+
+.ghce-modal-hint strong {
+  color: #3fb950;
+  font-weight: 600;
+}
+
+.ghce-provider-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.ghce-provider-glyph {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ghce-provider-gmail {
+  background: linear-gradient(145deg, #ea4335 0%, #c5221f 100%);
+  color: #fff;
+}
+
+.ghce-provider-outlook {
+  background: linear-gradient(145deg, #0f6cbd 0%, #0078d4 100%);
+  color: #fff;
+}
+
+.ghce-provider-sent {
+  background: linear-gradient(145deg, #238636 0%, #2ea043 100%);
+  color: #fff;
+}
+
+.ghce-provider-generic {
+  background: #30363d;
+  color: var(--ghce-text);
+}
+
+.ghce-modal-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ghce-modal-success .ghce-modal-icon {
+  background: rgba(35, 134, 54, 0.22);
+  color: #3fb950;
+  border: 1px solid rgba(63, 185, 80, 0.35);
+}
+
+.ghce-modal-error .ghce-modal-icon {
+  background: rgba(248, 81, 73, 0.12);
+  color: var(--ghce-danger);
+  border: 1px solid rgba(248, 81, 73, 0.3);
+}
+
+.ghce-recipient-card {
+  background: #0d1117;
+  border: 1px solid var(--ghce-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.ghce-recipient-card-compact {
+  padding: 12px 14px;
+}
+
+.ghce-recipient-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ghce-muted);
+  margin-bottom: 8px;
+}
+
+.ghce-recipient-email {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: #79c0ff;
+  word-break: break-all;
+  line-height: 1.4;
+  padding: 10px 12px;
+  background: rgba(56, 139, 253, 0.08);
+  border: 1px solid rgba(56, 139, 253, 0.22);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.ghce-recipient-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ghce-recipient-user img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--ghce-border);
+  flex-shrink: 0;
+}
+
+.ghce-recipient-login {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ghce-link);
+}
+
+.ghce-recipient-name {
+  font-size: 12px;
+  color: var(--ghce-muted);
+}
+
+.ghce-recipient-email-inline {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #79c0ff;
+  margin-left: auto;
+  word-break: break-all;
+}
+
+.ghce-modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: stretch;
+  padding: 16px 20px 20px;
+  margin-top: 8px;
+  border-top: 1px solid var(--ghce-border);
+  background: rgba(13, 17, 23, 0.6);
+}
+
+.ghce-modal-footer-single {
+  justify-content: flex-end;
+}
+
+.ghce-modal-footer .ghce-modal-btn {
+  flex: 1;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.1s;
+}
+
+.ghce-modal-footer-single .ghce-modal-btn {
+  flex: 0 1 auto;
+  min-width: 100px;
+}
+
+.ghce-modal-btn:active {
+  transform: scale(0.98);
+}
+
+.ghce-modal-btn-secondary {
+  border: 1px solid #484f58;
+  background: #21262d;
+  color: var(--ghce-text);
+}
+
+.ghce-modal-btn-secondary:hover {
+  background: #30363d;
+  border-color: #6e7681;
+}
+
+.ghce-modal-btn-primary {
+  border: 1px solid transparent;
+  background: #1f6feb;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(31, 111, 235, 0.35);
+}
+
+.ghce-modal-btn-primary:hover {
+  background: #388bfd;
+}
+
+.ghce-modal-btn-gmail {
+  background: linear-gradient(180deg, #ea4335 0%, #d93025 100%);
+  box-shadow: 0 2px 10px rgba(234, 67, 53, 0.4);
+}
+
+.ghce-modal-btn-gmail:hover {
+  background: linear-gradient(180deg, #f05449 0%, #ea4335 100%);
+}
+
+.ghce-modal-btn-outlook {
+  background: linear-gradient(180deg, #1084d8 0%, #0078d4 100%);
+  box-shadow: 0 2px 10px rgba(0, 120, 212, 0.4);
+}
+
+.ghce-modal-btn-outlook:hover {
+  background: linear-gradient(180deg, #1a91e8 0%, #1084d8 100%);
+}
+
+.ghce-modal-btn-success {
+  background: linear-gradient(180deg, #2ea043 0%, #238636 100%);
+  box-shadow: 0 2px 10px rgba(35, 134, 54, 0.35);
+}
+
+.ghce-modal-btn-success:hover {
+  background: linear-gradient(180deg, #3fb950 0%, #2ea043 100%);
+}
+
+.ghce-loading,
+.ghce-empty,
+.ghce-error {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--ghce-muted);
+}
+
+.ghce-error {
+  color: var(--ghce-danger);
+}
+
+.ghce-progress {
+  height: 3px;
+  background: var(--ghce-border);
+}
+
+.ghce-progress-bar {
+  height: 100%;
+  background: var(--ghce-accent);
+  width: 0%;
+  transition: width 0.2s;
+}
+
+.ghce-detail {
+  position: absolute;
+  inset: 0;
+  background: var(--ghce-bg);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.2s ease;
+}
+
+.ghce-detail.ghce-open {
+  transform: translateX(0);
+}
+
+.ghce-detail-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ghce-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ghce-detail-back {
+  background: transparent;
+  border: 1px solid var(--ghce-border);
+  color: var(--ghce-text);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.ghce-detail-back:hover {
+  background: var(--ghce-surface);
+}
+
+.ghce-detail-login {
+  flex: 1;
+  font-size: 13px;
+  color: var(--ghce-muted);
+  font-weight: 600;
+}
+
+.ghce-detail-body {
+  padding: 12px 14px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ghce-detail-hero {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.ghce-detail-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid var(--ghce-border);
+}
+
+.ghce-detail-hero-text h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ghce-detail-bio {
+  margin: 0;
+  color: var(--ghce-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ghce-detail-card {
+  background: var(--ghce-surface);
+  border: 1px solid var(--ghce-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.ghce-detail-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ghce-detail-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ghce-text);
+}
+
+.ghce-detail-tag {
+  font-size: 10px;
+  color: var(--ghce-muted);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--ghce-bg);
+}
+
+.ghce-detail-hint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: var(--ghce-muted);
+  line-height: 1.4;
+}
+
+.ghce-email-archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ghce-email-archive-item {
+  font-size: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ghce-bg);
+  border: 1px solid var(--ghce-border);
+  word-break: break-all;
+  color: var(--ghce-text);
+}
+
+.ghce-detail-hint-empty {
+  margin: 0;
+}
+
+.ghce-btn-add-email-inline {
+  font-size: 11px;
+  padding: 5px 10px;
+}
+
+.ghce-modal-add-archive {
+  max-width: 520px;
+}
+
+.ghce-archive-form {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.ghce-archive-photo {
+  grid-row: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ghce-archive-preview {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ghce-border);
+  background: var(--ghce-bg);
+}
+
+.ghce-archive-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ghce-archive-form .ghce-modal-hint,
+.ghce-archive-form .ghce-form-error {
+  grid-column: 1 / -1;
+}
+
+.ghce-modal-add-archive .ghce-modal-accent {
+  background: linear-gradient(90deg, #1f6feb, #58a6ff);
+}
+
+.ghce-modal-icon-email {
+  background: rgba(88, 166, 255, 0.15);
+  color: #58a6ff;
+}
+
+.ghce-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ghce-form-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ghce-muted);
+  margin-top: 6px;
+}
+
+.ghce-form-label:first-child {
+  margin-top: 0;
+}
+
+.ghce-required {
+  color: #f85149;
+}
+
+.ghce-form-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--ghce-border);
+  background: #0d1117;
+  color: var(--ghce-text);
+  font-size: 13px;
+}
+
+.ghce-form-input:focus {
+  outline: none;
+  border-color: var(--ghce-link);
+  box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+}
+
+.ghce-form-input[readonly] {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.ghce-form-file {
+  width: 100%;
+  font-size: 11px;
+  color: var(--ghce-muted);
+}
+
+.ghce-clear-photo {
+  margin-top: 4px;
+  width: 100%;
+  justify-content: center;
+}
+
+.ghce-form-error {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #f85149;
+}
+
+.ghce-form-error[hidden] {
+  display: none;
+}
+
+.ghce-detail-email-readonly {
+  margin: 0;
+  font-size: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  word-break: break-all;
+  color: var(--ghce-text);
+}
+
+.ghce-detail-card-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ghce-detail-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.ghce-detail-meta-item {
+  min-width: 0;
+}
+
+.ghce-detail-meta-k {
+  display: block;
+  font-size: 10px;
+  color: var(--ghce-muted);
+  margin-bottom: 2px;
+}
+
+.ghce-detail-meta-v {
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.ghce-detail-link {
+  display: block;
+  font-size: 12px;
+  color: var(--ghce-link);
+  text-decoration: none;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+.ghce-detail-link:hover {
+  text-decoration: underline;
+}
+
+.ghce-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.ghce-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ghce-border);
+  background: transparent;
+  color: var(--ghce-text);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ghce-btn-ghost:hover {
+  background: var(--ghce-surface);
+  border-color: #484f58;
+}
+
+.ghce-detail-gh-link {
+  margin-left: auto;
+}
+
+.ghce-field {
+  margin-bottom: 12px;
+}
+
+.ghce-field label {
+  display: block;
+  font-size: 11px;
+  color: var(--ghce-muted);
+  margin-bottom: 4px;
+}
+
+.ghce-field div {
+  word-break: break-all;
+}
+
+.ghce-field a {
+  color: var(--ghce-link);
+  text-decoration: none;
+}
+
+.ghce-field a:hover {
+  text-decoration: underline;
+}
+
+.ghce-btn-primary {
+  display: inline-block;
+  padding: 8px 14px;
+  background: var(--ghce-accent);
+  color: #fff !important;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: none !important;
+  margin-right: 8px;
+  margin-top: 4px;
+}
+
+.ghce-btn-primary:hover {
+  background: var(--ghce-accent-hover);
+}
+
+.ghce-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  background: #21262d;
+  color: var(--ghce-text);
+  border: 1px solid var(--ghce-border);
+  border-radius: 10px;
+  z-index: 100000;
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 320px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  animation: ghce-toast-in 2.4s forwards;
+}
+
+.ghce-toast.ghce-toast-info {
+  border-color: rgba(56, 139, 253, 0.45);
+  background: #161b22;
+  color: #79c0ff;
+}
+
+@keyframes ghce-toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  8% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ghce-fade {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.ghce-toggle-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99998;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ghce-accent);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.ghce-toggle-fab:hover {
+  background: var(--ghce-accent-hover);
+}
+
+/* ——— Inline Gmail-style compose (in-page send) ——— */
+.ghce-build-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #238636;
+  color: #fff;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.ghce-compose-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  color-scheme: light;
+}
+
+.ghce-compose-wrap-unified {
+  align-items: center;
+  justify-content: center;
+  background: rgba(32, 33, 36, 0.55);
+  padding: 20px;
+}
+
+/* v1.6 — always-visible quick actions (cannot be hidden by old CSS) */
+.ghce-features-strip {
+  display: block !important;
+  visibility: visible !important;
+  padding: 12px 14px !important;
+  background: linear-gradient(180deg, #e8f0fe 0%, #f8f9fa 100%) !important;
+  border-bottom: 2px solid #1a73e8 !important;
+}
+
+.ghce-features-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1a73e8;
+  margin-bottom: 8px;
+}
+
+.ghce-features-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ghce-features-row-meet {
+  margin-bottom: 0;
+}
+
+.ghce-btn-feature {
+  flex: 1 1 auto;
+  min-width: 120px;
+  padding: 10px 12px !important;
+  border: 1px solid #dadce0 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #202124 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ghce-btn-feature:hover {
+  background: #e8f0fe !important;
+  border-color: #1a73e8 !important;
+}
+
+.ghce-btn-feature-video {
+  background: #1a73e8 !important;
+  color: #fff !important;
+  border-color: #1a73e8 !important;
+  flex: 1 1 100%;
+}
+
+.ghce-btn-feature-video:hover {
+  background: #1765cc !important;
+}
+
+.ghce-btn-feature-mail {
+  flex: 1 1 100%;
+}
+
+.ghce-btn-feature-secondary {
+  flex: 1;
+  padding: 8px 10px !important;
+  border: 1px solid #dadce0 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: #1a73e8 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.ghce-compose-version {
+  font-size: 10px;
+  font-weight: 700;
+  color: #137333;
+  background: #e6f4ea;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+
+.ghce-compose-v160 {
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+.ghce-compose-toolbar {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px !important;
+  border-top: 2px solid #e8eaed;
+  background: #f8f9fa !important;
+  flex-wrap: wrap;
+}
+
+.ghce-toolbar-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dadce0;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ghce-toolbar-btn:hover {
+  background: #e8f0fe;
+  border-color: #1a73e8;
+}
+
+.ghce-toolbar-video {
+  background: #1a73e8;
+  color: #fff;
+  border-color: #1a73e8;
+}
+
+.ghce-toolbar-video:hover {
+  background: #1765cc;
+}
+
+.ghce-toolbar-send {
+  flex: 1;
+  min-width: 100px;
+  border-radius: 20px !important;
+  width: auto;
+  height: 40px;
+  padding: 0 18px;
+}
+
+.ghce-compose-wrap.ghce-compose-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ghce-compose {
+  pointer-events: auto;
+  width: 520px;
+  max-width: calc(100vw - 48px);
+  background: #fff;
+  color: #202124;
+  border-radius: 8px 8px 0 0;
+  box-shadow:
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12),
+    0 5px 5px -3px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  transform: translateY(16px);
+  transition: transform 0.22s ease, height 0.2s ease;
+}
+
+.ghce-compose-visible .ghce-compose {
+  transform: translateY(0);
+}
+
+.ghce-compose-wrap-unified .ghce-compose-unified,
+.ghce-compose-wrap-unified .ghce-compose-v161 {
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  max-height: 92vh;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.97);
+}
+
+.ghce-compose-wrap-gmail .ghce-compose-is-gmail {
+  border-top: 3px solid #c5221f;
+}
+
+.ghce-compose-header-gmail {
+  background: #fce8e6 !important;
+}
+
+.ghce-compose-header-gmail .ghce-compose-title {
+  color: #c5221f;
+  font-weight: 600;
+}
+
+.ghce-gmail-compose-first {
+  display: block !important;
+  background: #fff !important;
+  flex: 0 0 auto;
+  order: 1;
+}
+
+.ghce-compose-gmail-first .ghce-gmail-compose-first {
+  order: 1;
+}
+
+.ghce-compose-footer-gmail {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px !important;
+  border-top: 1px solid #e8eaed;
+  background: #f8f9fa !important;
+}
+
+.ghce-compose-open-gmail {
+  padding: 0 14px;
+  height: 36px;
+  border: 1px solid #dadce0;
+  border-radius: 18px;
+  background: #fff;
+  color: #1a73e8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghce-compose-open-gmail:hover {
+  background: #e8f0fe;
+}
+
+.ghce-compose-tools-inline {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.ghce-tool-inline {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dadce0;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ghce-tool-inline:hover {
+  background: #e8f0fe;
+  border-color: #1a73e8;
+}
+
+.ghce-compose-more-wrap {
+  position: relative;
+}
+
+.ghce-compose-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  min-width: 168px;
+  background: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(32, 33, 36, 0.18);
+  padding: 4px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ghce-compose-popover[hidden] {
+  display: none !important;
+}
+
+.ghce-compose-popover button {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #202124;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ghce-compose-popover button:hover {
+  background: #e8f0fe;
+  color: #1a73e8;
+}
+
+.ghce-tool-more {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ghce-compose-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+  border-top: 1px solid #e8eaed;
+  background: #f8f9fa;
+}
+
+.ghce-compose-chip {
+  font-size: 10px;
+  font-family: ui-monospace, Consolas, monospace;
+  color: #5f6368;
+  background: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 12px;
+  padding: 3px 8px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ghce-list-email {
+  color: #f85149;
+  font-weight: 500;
+}
+
+.ghce-compose-wrap-unified.ghce-compose-visible .ghce-compose-unified {
+  transform: scale(1);
+}
+
+.ghce-compose-unified .ghce-compose-body {
+  min-height: 100px;
+  max-height: 140px;
+  flex: 0 0 auto;
+}
+
+.ghce-compose-header-connect {
+  background: linear-gradient(135deg, #e8f0fe 0%, #f8f9fa 100%);
+}
+
+.ghce-compose-connect-panel {
+  padding: 12px 14px 10px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e8eaed;
+}
+
+.ghce-compose-contact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ghce-compose-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ghce-compose-contact-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ghce-compose-email-short {
+  font-size: 17px;
+  font-weight: 700;
+  color: #202124;
+  line-height: 1.2;
+}
+
+.ghce-compose-email-full {
+  font-size: 12px;
+  color: #5f6368;
+  word-break: break-all;
+  margin-top: 2px;
+}
+
+.ghce-compose-gmail-tag {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #137333;
+  background: #e6f4ea;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.ghce-compose-add-person {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dadce0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ghce-compose-add-person:hover {
+  border-color: #1a73e8;
+  background: #e8f0fe;
+}
+
+.ghce-add-plus {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1a73e8;
+}
+
+.ghce-compose-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+  margin-bottom: 10px;
+}
+
+.ghce-compose-act-video {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(26, 115, 232, 0.4);
+}
+
+.ghce-compose-act-video:hover {
+  background: #1765cc;
+}
+
+.ghce-compose-act-icon {
+  flex: 1;
+  min-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.ghce-compose-act-icon:hover {
+  background: #e8f0fe;
+  border-color: #1a73e8;
+}
+
+.ghce-act-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #5f6368;
+}
+
+.ghce-compose-meet-invite {
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e8eaed;
+  border-radius: 8px;
+}
+
+.ghce-compose-meet-text {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #3c4043;
+  font-weight: 500;
+}
+
+.ghce-compose-meet-sub {
+  margin: 0 0 10px;
+  font-size: 11px;
+  color: #5f6368;
+}
+
+.ghce-compose-meet-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ghce-compose-meet-email {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghce-compose-meet-email:hover {
+  background: #1765cc;
+}
+
+.ghce-compose-meet-link {
+  padding: 8px 12px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a73e8;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ghce-compose-meet-link:hover {
+  background: #f1f3f4;
+}
+
+.ghce-compose-section-label {
+  padding: 8px 14px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5f6368;
+  background: #fff;
+  border-bottom: 1px solid #e8eaed;
+}
+
+.ghce-compose-row-input {
+  border-bottom: 1px solid #e8eaed;
+}
+
+.ghce-compose.ghce-compose-min {
+  height: 40px;
+  overflow: hidden;
+}
+
+.ghce-compose-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f2f6fc;
+  border-bottom: 1px solid #e8eaed;
+  cursor: default;
+}
+
+.ghce-compose-header .ghce-compose-provider {
+  margin-left: auto;
+}
+
+.ghce-compose-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3c4043;
+}
+
+.ghce-compose-winbtns {
+  display: flex;
+  gap: 2px;
+}
+
+.ghce-compose-winbtn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #5f6368;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ghce-compose-winbtn:hover {
+  background: rgba(60, 64, 67, 0.08);
+}
+
+.ghce-compose-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #e8eaed;
+  min-height: 40px;
+}
+
+.ghce-compose-label {
+  font-size: 14px;
+  color: #5f6368;
+  flex-shrink: 0;
+}
+
+.ghce-compose-to-value {
+  flex: 1;
+  font-size: 14px;
+  color: #202124;
+  word-break: break-all;
+}
+
+.ghce-compose-provider {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.ghce-compose-provider-gmail {
+  background: #fce8e6;
+  color: #c5221f;
+}
+
+.ghce-compose-provider-outlook {
+  background: #e8f4fd;
+  color: #0078d4;
+}
+
+.ghce-compose-subject {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  padding: 0;
+  color: #202124 !important;
+  background: #ffffff !important;
+  -webkit-text-fill-color: #202124 !important;
+  caret-color: #202124 !important;
+}
+
+.ghce-compose-body {
+  flex: 1;
+  min-height: 200px;
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: vertical;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #202124 !important;
+  background: #ffffff !important;
+  -webkit-text-fill-color: #202124 !important;
+  caret-color: #202124 !important;
+  font-family: inherit;
+}
+
+.ghce-compose-body::placeholder,
+.ghce-compose-subject::placeholder {
+  color: #80868b !important;
+  -webkit-text-fill-color: #80868b !important;
+  opacity: 1;
+}
+
+.ghce-compose-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid #e8eaed;
+}
+
+.ghce-compose-send {
+  display: inline-flex;
+  align-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px;
+  height: 36px;
+  border: none;
+  border-radius: 18px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #1a73e8;
+  box-shadow: 0 1px 2px rgba(26, 115, 232, 0.4);
+}
+
+.ghce-compose-send:hover:not(:disabled) {
+  background: #1765cc;
+  box-shadow: 0 1px 3px rgba(26, 115, 232, 0.5);
+}
+
+.ghce-compose-send:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ghce-compose-send-gmail {
+  background: #c5221f;
+  box-shadow: 0 1px 2px rgba(197, 34, 31, 0.4);
+}
+
+.ghce-compose-send-gmail:hover:not(:disabled) {
+  background: #b31412;
+}
+
+.ghce-compose-send-outlook {
+  background: #0078d4;
+}
+
+.ghce-compose-send-count {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ghce-compose-tools {
+  display: flex;
+  gap: 10px;
+  color: #5f6368;
+  font-size: 14px;
+  opacity: 0.55;
+  flex: 1;
+}
+
+.ghce-compose-discard {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.55;
+  padding: 4px;
+}
+
+.ghce-compose-discard:hover {
+  opacity: 1;
+}
+
+/* ——— Contact hub (Send Email → Gmail / Meet / Chat actions) ——— */
+.ghce-hub-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 100003;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(32, 33, 36, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  color-scheme: light;
+}
+
+.ghce-hub-wrap.ghce-hub-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ghce-hub {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  color: #202124;
+  border-radius: 12px;
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.15),
+    0 4px 8px rgba(0, 0, 0, 0.08);
+  padding: 0 0 16px;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  transform: scale(0.96);
+  transition: transform 0.2s ease;
+}
+
+.ghce-hub-visible .ghce-hub {
+  transform: scale(1);
+}
+
+.ghce-hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 8px;
+  border-bottom: 1px solid #e8eaed;
+}
+
+.ghce-hub-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1a73e8;
+}
+
+.ghce-hub-tab-icon {
+  font-size: 20px;
+}
+
+.ghce-hub-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  color: #5f6368;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.ghce-hub-close:hover {
+  background: #f1f3f4;
+}
+
+.ghce-hub-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px 8px;
+}
+
+.ghce-hub-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ghce-hub-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.ghce-hub-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3c4043;
+  margin-bottom: 2px;
+}
+
+.ghce-hub-email-short {
+  font-size: 18px;
+  font-weight: 700;
+  color: #202124;
+  line-height: 1.2;
+}
+
+.ghce-hub-email-full {
+  font-size: 13px;
+  color: #5f6368;
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.ghce-hub-gmail-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #137333;
+  background: #e6f4ea;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.ghce-hub-add-person {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dadce0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  position: relative;
+}
+
+.ghce-hub-add-plus {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a73e8;
+}
+
+.ghce-hub-add-person:hover {
+  background: #f8f9fa;
+  border-color: #1a73e8;
+}
+
+.ghce-hub-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px 12px;
+}
+
+.ghce-hub-send-mail {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: none;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  background: #1a73e8;
+  box-shadow: 0 1px 3px rgba(26, 115, 232, 0.35);
+}
+
+.ghce-hub-send-mail-gmail {
+  background: #c5221f;
+  box-shadow: 0 1px 3px rgba(197, 34, 31, 0.35);
+}
+
+.ghce-hub-send-mail-outlook {
+  background: #0078d4;
+}
+
+.ghce-hub-send-mail:hover {
+  filter: brightness(0.95);
+}
+
+.ghce-hub-mail-glyph {
+  font-size: 18px;
+}
+
+.ghce-hub-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #dadce0;
+  background: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ghce-hub-icon-btn:hover {
+  background: #f1f3f4;
+  border-color: #1a73e8;
+}
+
+.ghce-hub-meet {
+  margin: 0 20px 12px;
+  padding: 12px 14px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e8eaed;
+}
+
+.ghce-hub-meet-preview {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #3c4043;
+}
+
+.ghce-hub-meet-note {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.ghce-hub-meet-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ghce-hub-meet-send {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #1a73e8;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ghce-hub-meet-now {
+  padding: 8px 16px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a73e8;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ghce-hub-extension,
+.ghce-hub-detail {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 0 20px 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+}
+
+.ghce-hub-extension {
+  border: none;
+  background: #e8f0fe;
+  color: #1967d2;
+}
+
+.ghce-hub-extension:hover {
+  background: #d2e3fc;
+}
+
+.ghce-hub-detail {
+  border: 1px solid #dadce0;
+  background: #fff;
+  color: #1a73e8;
+}
+
+.ghce-hub-detail:hover {
+  background: #f8f9fa;
+}
+
+/* ——— AI Analysis modal ——— */
+.ghce-modal-overlay-ai {
+  padding: 16px;
+}
+
+.ghce-modal-ai {
+  max-width: min(960px, 96vw);
+  max-height: min(88vh, 720px);
+  display: flex;
+  flex-direction: column;
+}
+
+.ghce-ai-modal-top {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--ghce-border);
+  align-items: center;
+}
+
+.ghce-ai-modal-close {
+  grid-row: 1 / span 2;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ghce-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ghce-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ghce-ai-modal-close:hover {
+  color: var(--ghce-text);
+  background: var(--ghce-surface);
+}
+
+.ghce-ai-provider-switch {
+  grid-column: 2;
+  display: flex;
+  border: 1px solid var(--ghce-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+}
+
+.ghce-ai-provider-opt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--ghce-muted);
+  cursor: pointer;
+}
+
+.ghce-ai-provider-opt + .ghce-ai-provider-opt {
+  border-left: 1px solid var(--ghce-border);
+}
+
+.ghce-ai-provider-opt.is-active {
+  background: rgba(56, 139, 253, 0.18);
+  color: var(--ghce-text);
+}
+
+.ghce-ai-provider-opt.is-disabled,
+.ghce-ai-provider-opt:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ghce-ai-modal-title {
+  grid-column: 2;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ghce-muted);
+}
+
+.ghce-ai-openai-access {
+  padding: 0 16px 12px;
+  border-bottom: 1px solid var(--ghce-border);
+}
+
+.ghce-ai-access-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ghce-surface-elevated, #f6f8fa);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ghce-ai-access-banner p {
+  margin: 0 0 8px;
+}
+
+.ghce-ai-access-pending {
+  color: #9a6700;
+  background: #fff8c5;
+}
+
+.ghce-ai-access-rejected {
+  color: #cf222e;
+  background: #ffebe9;
+}
+
+.ghce-ai-request-openai {
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.ghce-ai-usage-host {
+  padding: 0 16px 10px;
+  border-bottom: 1px solid var(--ghce-border);
+}
+
+.ghce-ai-panels {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.ghce-ai-source-details {
+  margin: 0 16px;
+  border: 1px solid var(--ghce-border);
+  border-radius: 8px;
+  background: #0d1117;
+}
+
+.ghce-ai-source-details summary {
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ghce-ai-source-pre {
+  margin: 0;
+  padding: 0 12px 12px;
+  max-height: 140px;
+  overflow-y: auto;
+  font-size: 11px;
+}
+
+.ghce-ai-editor {
+  width: calc(100% - 28px);
+  min-height: 280px;
+  margin: 0 14px 14px;
+  padding: 12px;
+  border: 1px solid var(--ghce-border);
+  border-radius: 8px;
+  background: #0d1117;
+  color: var(--ghce-text);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.ghce-ai-panel-label {
+  padding: 10px 14px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ghce-muted);
+}
+
+.ghce-ai-editable-tag {
+  font-size: 10px;
+  color: #3fb950;
+  text-transform: none;
+}
+
+.ghce-modal-btn-letter {
+  background: linear-gradient(180deg, #8957e5 0%, #6e40c9 100%) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.ghce-ai-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.ghce-ai-modal-footer .ghce-modal-btn {
+  flex: 1 1 auto;
+  min-width: 100px;
+}
+
+.ghce-btn-ai-analysis {
+  border-color: rgba(56, 139, 253, 0.45) !important;
+  color: #58a6ff !important;
+}
+
+.ghce-btn-ai-analysis:hover {
+  background: rgba(56, 139, 253, 0.12) !important;
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Archive Outreach</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Archive Outreach</h1>
+        <p id="serverLine" class="server-line">Checking server…</p>
+      </div>
+      <span id="setupBadge" class="setup-badge setup-badge-warn">Setup</span>
+    </header>
+
+    <div id="panel-setup" class="tab-panel active" role="tabpanel">
+      <p class="lead">
+        Complete these steps before using the GitHub panel: connect to the server,
+        request access, then configure email so you can send from <strong>My List</strong>.
+      </p>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <strong>Server &amp; access request</strong>
+            <span id="stepServer" class="step-status">…</span>
+          </div>
+          <label class="row-check">
+            <input type="checkbox" id="apiAuto" checked />
+            Automatic server address
+          </label>
+          <label for="apiUrl">Server URL (FastAPI)</label>
+          <input id="apiUrl" type="url" placeholder="http://172.20.1.57:8000" />
+          <p class="hint">
+            Use the server PC LAN IP (port <strong>8000</strong>). Run
+            <code>extension_join_requests.sql</code> and
+            <code>extension_contacts.sql</code> in Supabase once.
+          </p>
+          <button id="refreshApi" type="button" class="btn-secondary">Refresh connection</button>
+
+          <label for="operatorLabel">Your name / desk label</label>
+          <input id="operatorLabel" type="text" placeholder="e.g. Marvelous" />
+
+          <p id="joinStatusLine" class="hint"></p>
+          <p id="clientIpLine" class="hint"></p>
+
+          <button id="requestJoin" type="button" class="btn-primary">
+            Request server access
+          </button>
+        </li>
+
+        <li class="step step-email">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <strong>Email (Gmail / Outlook)</strong>
+            <span id="stepEmail" class="step-status">…</span>
+          </div>
+          <p class="hint">
+            <strong>Gmail is the default</strong> for sending from My List. Use your
+            <strong>existing Google account</strong> — click <strong>Connect with Google</strong>
+            (no new account; works with 2FA). Or use a
+            <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">16-character App Password</a>
+            as an alternative. Uncheck <strong>Enabled</strong> to skip for now.
+          </p>
+
+          <div class="account-card account-gmail">
+            <div class="account-card-head">
+              <span class="account-icon">M</span>
+              <div>
+                <strong>Gmail</strong>
+                <span id="gmailStatus" class="account-pill">Not set</span>
+              </div>
+              <label class="row-check account-toggle">
+                <input type="checkbox" id="gmailEnabled" checked />
+                Enabled
+              </label>
+            </div>
+            <label for="gmailUser">Gmail address</label>
+            <input id="gmailUser" type="email" placeholder="you@gmail.com" autocomplete="username" />
+            <div class="auth-row">
+              <button type="button" id="connectGoogle" class="btn-oauth">Connect with Google</button>
+              <span class="auth-or">or App Password (alternative)</span>
+            </div>
+            <label for="gmailPass">App Password (16 characters)</label>
+            <input id="gmailPass" type="password" placeholder="xxxx xxxx xxxx xxxx" autocomplete="new-password" />
+            <p id="gmailPassHint" class="hint field-hint"></p>
+            <button type="button" id="testGmail" class="btn-test">Test Gmail</button>
+          </div>
+
+          <div class="account-card account-outlook">
+            <div class="account-card-head">
+              <span class="account-icon account-icon-outlook">O</span>
+              <div>
+                <strong>Outlook</strong>
+                <span id="outlookStatus" class="account-pill">Not set</span>
+              </div>
+              <label class="row-check account-toggle">
+                <input type="checkbox" id="outlookEnabled" />
+                Enabled
+              </label>
+            </div>
+            <label for="outlookUser">Outlook address</label>
+            <input id="outlookUser" type="email" placeholder="you@outlook.com" autocomplete="username" />
+            <label for="outlookPass">App Password</label>
+            <input id="outlookPass" type="password" placeholder="App password" autocomplete="new-password" />
+            <p id="outlookPassHint" class="hint field-hint"></p>
+            <button type="button" id="testOutlook" class="btn-test">Test Outlook</button>
+          </div>
+        </li>
+      </ol>
+
+      <button id="save" type="button" class="btn-primary">Save configuration</button>
+      <button id="openPanel" type="button" class="btn-secondary">Open panel on GitHub</button>
+      <p id="status" class="status" aria-live="polite"></p>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

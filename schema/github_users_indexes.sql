@@ -1,0 +1,3 @@
+-- Deprecated: run these instead (in order):
+--   1. schema/github_users_country_indexes.sql
+--   2. schema/country_stats.sql

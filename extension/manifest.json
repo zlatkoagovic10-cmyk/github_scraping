@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Archive Outreach",
+  "version": "2.3.2",
+  "description": "Request access to your management server, browse archived GitHub users by country after approval, and send email via Gmail or Outlook.",
+  "permissions": ["storage", "clipboardWrite", "tabs", "identity"],
+  "host_permissions": [
+    "https://github.com/*",
+    "http://172.20.1.57:8000/*",
+    "http://172.20.1.64:8000/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "https://mail.google.com/*",
+    "https://outlook.live.com/*"
+  ],
+  "optional_host_permissions": ["http://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "GitHub Archive Outreach",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content/contact-hub-local.js", "content/content.js"],
+      "css": ["content/panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
